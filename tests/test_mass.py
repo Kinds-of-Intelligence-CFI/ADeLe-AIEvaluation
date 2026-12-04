@@ -521,6 +521,36 @@ def test_chunked_reads_must_return_every_prompt_line(env):
     assert "Read(prompt) then Write" in " ".join(check(plain, pdir)["protocol"]["failures"][0]["problems"])
 
 
+def test_image_reads_must_open_every_named_image(env):
+    run = pinned(env, judge=subagent(image_reads="true"))
+    tdir = env / "subagents"
+    tdir.mkdir()
+    cells = list(run.cells.index)
+    image = env / "img" / "a.png"
+    for c in cells[:3]:
+        run.prompt_path(c).write_text(run.prompt_path(c).read_text() + f"\nOpen it at {image} to see it.")
+
+    def image_read(attach=()):
+        return [{"type": "assistant", "perTurnEffort": "low", "message": {"model": OPUS, "content": [
+            {"type": "tool_use", "name": "Read", "input": {"file_path": str(image)}}]}}] + \
+            [{"type": "attachment", "attachment": {"type": a}} for a in attach]
+
+    transcript(tdir, "i0", run.prompt_path(cells[0]), run.response_path(cells[0], 1), "x", extra=image_read())
+    transcript(tdir, "i1", run.prompt_path(cells[1]), run.response_path(cells[1], 1), "x")  # image never read
+    transcript(tdir, "i2", run.prompt_path(cells[2]), run.response_path(cells[2], 1), "x",
+               extra=image_read(["nested_memory"]))
+    problems = {f["cell"]: " ".join(f["problems"]) for f in check(run, tdir)["protocol"]["failures"]}
+    assert set(problems) == {cells[1], cells[2]}
+    assert "images the prompt names" in problems[cells[1]] and "nested_memory" in problems[cells[2]]
+    # Without image_reads the image Read breaks the protocol.
+    plain = pinned(env, name="plain", judge=subagent())
+    pdir = env / "plain-subagents"
+    pdir.mkdir()
+    c = list(plain.cells.index)[0]
+    transcript(pdir, "p0", plain.prompt_path(c), plain.response_path(c, 1), "x", extra=image_read())
+    assert "Read(prompt) then Write" in " ".join(check(plain, pdir)["protocol"]["failures"][0]["problems"])
+
+
 def test_equivalent_paths_are_the_same_file(env):
     run = pinned(env, judge=subagent())
     tdir = env / "subagents"

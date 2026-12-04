@@ -46,7 +46,7 @@ _KEYS = {
     "rubrics": {"refs"},
     "prompt": {"builder"},
     "judge": {"backend", "model", "effort", "repeats", "retry", "max_tokens", "folder", "relay", "batch", "harness"},
-    "relay": {"dispatcher", "judge_agent", "model_alias", "batch_size", "cwd", "chunk_lines"},
+    "relay": {"dispatcher", "judge_agent", "model_alias", "batch_size", "cwd", "chunk_lines", "image_reads"},
 }
 
 
@@ -144,6 +144,8 @@ def judge_from_dict(d: Dict[str, Any], builder: str = "v2") -> JudgeSpec:
             raise SpecError("judge.relay.batch_size must be a positive integer")
         if "chunk_lines" in relay and (not isinstance(relay["chunk_lines"], int) or relay["chunk_lines"] < 1):
             raise SpecError("judge.relay.chunk_lines must be a positive integer")
+        if "image_reads" in relay and not isinstance(relay["image_reads"], bool):
+            raise SpecError("judge.relay.image_reads must be true or false")
     elif relay:
         raise SpecError("[judge.relay] only applies to the subagent backend")
     batch = d.get("batch", True)

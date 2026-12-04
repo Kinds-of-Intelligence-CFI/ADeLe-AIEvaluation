@@ -27,6 +27,7 @@ _PATHS = re.compile(r"Prompt file: (\S+)\s*\n\s*Response file: (\S+)")
 _CREATED = "File created successfully at: "
 _LINE_NO = re.compile(r"^(\d+)\t", re.M)  # the Read tool numbers each returned line "<n>\t"
 READ_MAX_LINE = 2000  # the Read tool cuts longer lines
+_IMAGE = re.compile(r"(/\S+\.(?:png|jpe?g|gif|webp))\b", re.I)  # absolute image paths named in a prompt
 DEFAULT_CWD = "~/Developer/ADELE"
 FORBIDDEN_ATTACHMENTS = {"nested_memory", "instructions"}
 
@@ -133,7 +134,9 @@ def transcript_problems(run: Any, t: Transcript, cwd: str) -> List[str]:
     its prompt file then wrote its response file and did nothing else (``SubagentHandback`` aside); no
     CLAUDE.md or memory was attached; effort and agent are the spec's. With ``relay.chunk_lines`` (prompts too
     long for one Read) the judge may Read its prompt several times, but the Read results must together return
-    every line of the prompt file, and no line may be longer than the Read tool returns whole."""
+    every line of the prompt file, and no line may be longer than the Read tool returns whole. With
+    ``relay.image_reads`` the judge must also Read every image path the prompt names, once each, between the prompt
+    Read and the Write (images must sit outside any folder with a CLAUDE.md, or the attachment check fails)."""
     judge, problems = run.judge, []
     cell = Path(t.prompt_path).stem
     if cell not in run.cells.index or t.prompt_path != str(run.prompt_path(cell)):
@@ -147,6 +150,15 @@ def transcript_problems(run: Any, t: Transcript, cwd: str) -> List[str]:
     chunked = bool(judge.relay.get("chunk_lines"))
     tools = [(n, i.get("file_path")) for n, i in t.tools if n != "SubagentHandback"]
     reads = next((k for k, x in enumerate(tools) if x != ("Read", t.prompt_path)), len(tools))
+    if judge.relay.get("image_reads"):  # image runs: after the prompt, Read each image the prompt names, once
+        named = _named_images(t.prompt_path)
+        k = reads
+        while k < len(tools) and tools[k][0] == "Read" and tools[k][1] in named:
+            k += 1
+        seen = [p for _, p in tools[reads:k]]
+        if sorted(seen) != sorted(named):
+            problems.append(f"read images {sorted(seen)} != images the prompt names {sorted(named)}")
+        tools = tools[:reads] + tools[k:]
     if t.response_path in t.created and reads and reads == len(tools):
         tools.append(("Write", t.response_path))  # the Write record is missing; the harness confirmed it
     if not ((reads >= 1 if chunked else reads == 1) and tools[reads:] == [("Write", t.response_path)]):
@@ -162,6 +174,11 @@ def transcript_problems(run: Any, t: Transcript, cwd: str) -> List[str]:
     if t.agent_type and t.agent_type != judge.relay.get("judge_agent"):
         problems.append(f"agent {t.agent_type!r} != {judge.relay.get('judge_agent')!r}")
     return problems
+
+
+def _named_images(prompt_path: str) -> List[str]:
+    """Absolute image paths the prompt names (``relay.image_reads`` runs), each once, in order of first mention."""
+    return list(dict.fromkeys(_IMAGE.findall(Path(prompt_path).read_text(encoding="utf-8"))))
 
 
 def _unread(t: Transcript) -> List[str]:
