@@ -1,0 +1,145 @@
+{
+  "run": "arc-gapfill-api",
+  "created_at": "2026-12-03T12:46:39+00:00",
+  "spec_file": "experiments/benchmarks/mass-annotation/specs/arc-gapfill-api.toml",
+  "git": {
+    "commit": "514b20618266681c9415ad29f42646b18916b57d",
+    "dirty_tracked_files": [
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/manifest.json",
+      "M  experiments/benchmarks/mass-annotation/runs/w1v1-other/labels.csv",
+      "M  experiments/benchmarks/mass-annotation/runs/w1v1-other/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/specs/goal-visible-np-long.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/goal-visible-np.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/social-np-cooperbench.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/social-np-eqbench4.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/social-np-gamearena.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/tau2-goal-np-long.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/tau2-goal-np.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/w1v1-swe-np.toml",
+      " M experiments/benchmarks/panel/COVERAGE.md",
+      " M experiments/benchmarks/panel/README.md",
+      " M experiments/benchmarks/panel/build.py",
+      " M experiments/benchmarks/panel/coverage.csv",
+      " M experiments/benchmarks/panel/models.csv",
+      " M experiments/benchmarks/panel/tasks.csv",
+      " M src/adele/mass/check.py",
+      " M src/adele/mass/cli.py",
+      " M src/adele/results/sources/harbor_hub.py",
+      " M tests/test_mass.py"
+    ]
+  },
+  "judge_agents": null,
+  "frozen": {
+    "spec": {
+      "sha256": "c71d89e5adfe1fbb55aebc1f7efd12cb28555b5ca8e5e6a20840c93a234b6401",
+      "content": "# arc-gapfill-api: 2 ARC-AGI-2 tasks whose PL/MS/MM cells were rejected in bulk-w2-arc-rest-np (protocol), same input.\nname = \"arc-gapfill-api\"\n\n[tasks]\nbenchmarks = [\"arc-agi-2\"]\nsubset = \"experiments/benchmarks/mass-annotation/subsets/arc_gapfill.csv\"\ninstances_dir = \"data/instances-arc-wrapped\"\n\n[rubrics]\nrefs = [\"v2/PLp\", \"v2/PLe\", \"v2/PLs\", \"v2/MSc\", \"v2/MMe\", \"v2/MMp\", \"v2/MMs\"]\n\n[prompt]\nbuilder = \"v1-layout-noreason\"\n\n[judge]\nbackend = \"anthropic-batch\"\nmodel = \"claude-opus-5-5\"\neffort = \"low\"\nharness = \"subagent-v2-low\"   # pools with the subagent labels (docs/judge-prompt.md)\nrepeats = 1\nretry = { fallback_writer = 1, unparsed = 1, refusal = 0, error = 2 }\n"
+    },
+    "tasks": {
+      "benchmarks": {
+        "arc-agi-2": {
+          "file": "instances_arc-agi-2.parquet",
+          "file_sha256": "1650d6f1a32c4b6dd31527c054f13908089364269b54ad937919f181c78732bb",
+          "frame_sha256": "1d1169f7d5c6ef1305b94dc14284d1d68a9152e11ae21371072aa2e8d8cc4d28",
+          "n_selected": 2
+        }
+      },
+      "subset": {
+        "file": "experiments/benchmarks/mass-annotation/subsets/arc_gapfill.csv",
+        "sha256": "f0ceba33626c2042eff867af5242a0a0ea7a548b54496f4e9239c16581b2ea6c",
+        "n_ids": 2
+      }
+    },
+    "rubrics": {
+      "v2/PLp": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/PLp.txt",
+        "sha256": "b1c3712bfe571baf1afc8c8a84e81be5dadefc3210e85d5ddaa4022f3bf59615",
+        "full_name": "Planning"
+      },
+      "v2/PLe": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/PLe.txt",
+        "sha256": "ab994dd7d70646f5d00e730ce3b03aa68da2d010059b999c84e0c638f5364e49",
+        "full_name": "Action control and execution"
+      },
+      "v2/PLs": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/PLs.txt",
+        "sha256": "26e29e6458e64cc5f036ed54ea23c905074c2bded190aa785d9b6fb9ec4e5af6",
+        "full_name": "Simulating"
+      },
+      "v2/MSc": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/MSc.txt",
+        "sha256": "3410930631535d8f24f60928caf70362fecda555d96b146d97369eae76780bc0",
+        "full_name": "Communication and social interaction"
+      },
+      "v2/MMe": {
+        "file": "src/adele/rubrics/data_v2/Marko/MMe.txt",
+        "sha256": "b17047c75eba6995bc7d98376fefa5a61dbd1c5c08faacb56e5336f5a2c88e21",
+        "full_name": "Episodic memory"
+      },
+      "v2/MMp": {
+        "file": "src/adele/rubrics/data_v2/Marko/MMp.txt",
+        "sha256": "c2ce8586405f093b5249e90c5048cc2d07143ccd1c05673bc7d51717c5ddc25b",
+        "full_name": "Long-term procedural memory"
+      },
+      "v2/MMs": {
+        "file": "src/adele/rubrics/data_v2/Marko/MMs.txt",
+        "sha256": "0e7a57f913af321646e47bbc2dd5143aa6b571a477b46e616636e6d4e3f21673",
+        "full_name": "Working and short-term memory"
+      }
+    },
+    "prompt": {
+      "builder": "v1-layout-noreason",
+      "function": "adele.annotation.prompts.build_annotation_prompt_v1_layout_noreason",
+      "source_file": "src/adele/annotation/prompts.py",
+      "source_sha256": "4af95b8bf6e4078e4ce7a94f72b1d338df861a2070fbc045e3e986ab264d62b5"
+    },
+    "judge": {
+      "backend": "anthropic-batch",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "repeats": 1,
+      "retry": {
+        "fallback_writer": 1,
+        "unparsed": 1,
+        "refusal": 0,
+        "error": 2,
+        "protocol": 1
+      },
+      "max_tokens": 16000,
+      "folder": "claude-opus-5-5-low",
+      "relay": {},
+      "batch": true,
+      "harness": "subagent-v2-low"
+    },
+    "cells": {
+      "n": 14,
+      "sha256": "f94b7afc112751ecd777fc8017b65193e9d0ef6f231f83ce977fb28e125200c9"
+    }
+  }
+}
