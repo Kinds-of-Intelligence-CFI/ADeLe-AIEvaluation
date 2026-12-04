@@ -1,0 +1,231 @@
+{
+  "run": "hal-usaco-api",
+  "created_at": "2026-12-04T16:35:34+00:00",
+  "spec_file": "experiments/benchmarks/mass-annotation/specs/hal-usaco-api.toml",
+  "git": {
+    "commit": "2f7d62d33ce1c608cb282c1f75e413133e2bb11c",
+    "dirty_tracked_files": [
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/manifest.json",
+      "M  experiments/benchmarks/mass-annotation/runs/w1v1-other/labels.csv",
+      "M  experiments/benchmarks/mass-annotation/runs/w1v1-other/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/specs/goal-visible-np-long.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/goal-visible-np.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/social-np-cooperbench.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/social-np-eqbench4.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/social-np-gamearena.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/tau2-goal-np-long.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/tau2-goal-np.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/w1v1-swe-np.toml",
+      " M experiments/benchmarks/panel/COVERAGE.md",
+      " M experiments/benchmarks/panel/README.md",
+      " M experiments/benchmarks/panel/build.py",
+      " M experiments/benchmarks/panel/coverage.csv",
+      " M experiments/benchmarks/panel/models.csv",
+      " M experiments/benchmarks/panel/tasks.csv",
+      " M src/adele/mass/check.py",
+      " M src/adele/mass/cli.py",
+      " M src/adele/results/sources/harbor_hub.py",
+      " M tests/test_mass.py"
+    ]
+  },
+  "judge_agents": null,
+  "frozen": {
+    "spec": {
+      "sha256": "bba6c8c9b6c01fc2e6c8b15467c2fc1eeb8668b2d2a971af9aeccb82dfbccc94",
+      "content": "# hal-usaco-api: HAL wave 3: USACO (HAL's 307-problem subset) on the full rubric set, on the December API credit\n# (Pablo, 2026-12-04: \"you can also use the API credits from December\"). Input:\n# experiments/benchmarks/hal-data/build_usaco.py (problem statement + limits + goal, no solutions).\nname = \"hal-usaco-api\"\n\n[tasks]\nbenchmarks = [\"usaco\"]\ninstances_dir = \"data/instances-goal\"\n\n[rubrics]\nrefs = [\"v1/AS\", \"v1/AT\", \"v1/CEc\", \"v1/CEe\", \"v1/CL\", \"v1/KNa\", \"v1/KNc\", \"v1/KNf\", \"v1/KNn\", \"v1/KNs\", \"v1/MCr\", \"v1/MCt\",\n        \"v1/MCu\", \"v1/QLl\", \"v1/QLq\", \"v1/SNs\", \"v1/VO\", \"v2/PLp\", \"v2/PLe\", \"v2/PLs\", \"v2/MSm\", \"v2/MSc\", \"v2/MMe\",\n        \"v2/MMp\", \"v2/MMs\"]\n\n[prompt]\nbuilder = \"v1-layout-noreason\"\n\n[judge]\nbackend = \"anthropic-batch\"\nmodel = \"claude-opus-5-5\"\neffort = \"low\"\nharness = \"subagent-v2-low\"   # pools with the subagent labels (docs/judge-prompt.md)\nrepeats = 1\nretry = { fallback_writer = 1, unparsed = 1, refusal = 0, error = 2 }\n"
+    },
+    "tasks": {
+      "benchmarks": {
+        "usaco": {
+          "file": "instances_usaco.parquet",
+          "file_sha256": "7dea62277dd98a6415582d5c91921756018e638445b636246b7b014588a5143b",
+          "frame_sha256": "6ac5b0a06d8d0e2a68c8445cf0210e82bad3323b526f6dcb1d76b4cab2abc999",
+          "n_selected": 307
+        }
+      },
+      "subset": null
+    },
+    "rubrics": {
+      "v1/AS": {
+        "file": "src/adele/rubrics/data_v1/AS.txt",
+        "sha256": "78da6e87943618886a06ac6f69eaff625544183ba831707274b56aac93d51776",
+        "full_name": "Attention and Scan"
+      },
+      "v1/AT": {
+        "file": "src/adele/rubrics/data_v1/AT.txt",
+        "sha256": "5862dd72f661fb6ea0e08b66bc7a877de1951a9285ee6fdf3defd8dfa8602479",
+        "full_name": "Atypicality"
+      },
+      "v1/CEc": {
+        "file": "src/adele/rubrics/data_v1/CEc.txt",
+        "sha256": "79979eaf4d6bc192317247533458bcf6e2caccdd450c35a07d254a48a8bc331e",
+        "full_name": "Verbal Comprehension"
+      },
+      "v1/CEe": {
+        "file": "src/adele/rubrics/data_v1/CEe.txt",
+        "sha256": "9014ce7264f4fb04d2614822228b3e3cf8698b576bd97b34cbb1511978961798",
+        "full_name": "Verbal Expression"
+      },
+      "v1/CL": {
+        "file": "src/adele/rubrics/data_v1/CL.txt",
+        "sha256": "bc150489d16affeada2c9593682e73838b9e50545559f3c0195c10da5b224372",
+        "full_name": "Conceptualisation, Learning and Abstraction"
+      },
+      "v1/KNa": {
+        "file": "src/adele/rubrics/data_v1/KNa.txt",
+        "sha256": "de9eacb9605178dd11ce97ae1d2b03a72e1f134646bc63b941af57c319920f54",
+        "full_name": "Knowledge of Applied Sciences"
+      },
+      "v1/KNc": {
+        "file": "src/adele/rubrics/data_v1/KNc.txt",
+        "sha256": "2c729cdea7233b214ec09b9c69eefa84c0379786620b48e5ad6301dc01ba2e8d",
+        "full_name": "Customary Everyday Knowledge"
+      },
+      "v1/KNf": {
+        "file": "src/adele/rubrics/data_v1/KNf.txt",
+        "sha256": "3811485eb0e14ae8b5879d295a84c030d4fad209c5030b2d41d7bdce90449cc5",
+        "full_name": "Knowledge of Formal Sciences"
+      },
+      "v1/KNn": {
+        "file": "src/adele/rubrics/data_v1/KNn.txt",
+        "sha256": "0f8541e4d857a3db8386e4ba6ef41a516766f96b30d6867df736a1e19d14c145",
+        "full_name": "Knowledge of Natural Sciences"
+      },
+      "v1/KNs": {
+        "file": "src/adele/rubrics/data_v1/KNs.txt",
+        "sha256": "ee7169f687297b3eca44d632b3c2f5d9f3f14dbb49dbd4355e5d9e36abbd23fb",
+        "full_name": "Knowledge of Social Sciences"
+      },
+      "v1/MCr": {
+        "file": "src/adele/rubrics/data_v1/MCr.txt",
+        "sha256": "340c9f2f77b6b61290713bc0ab2c23ac42e42a3fd12293a63c3e2a204d0cf390",
+        "full_name": "Identifying Relevant Information"
+      },
+      "v1/MCt": {
+        "file": "src/adele/rubrics/data_v1/MCt.txt",
+        "sha256": "cad1febd3705c2f253737988246cb7ab9415efe9bb68b44a61e460894e0fc2e6",
+        "full_name": "Critical Thinking Processes"
+      },
+      "v1/MCu": {
+        "file": "src/adele/rubrics/data_v1/MCu.txt",
+        "sha256": "4c136dd9aef4acb6c0be7abd22a6ab7ba5e29f26dddd20e836eb9ede9c4407a9",
+        "full_name": "Calibrating Knowns and Unknowns"
+      },
+      "v1/QLl": {
+        "file": "src/adele/rubrics/data_v1/QLl.txt",
+        "sha256": "113b0a0203409f5c83b3c3d09345c0b71252e23098ef0de280ef6ae488bc89f2",
+        "full_name": "Logical Reasoning"
+      },
+      "v1/QLq": {
+        "file": "src/adele/rubrics/data_v1/QLq.txt",
+        "sha256": "af7dd2a3794acb9de8f8d06a12f7b2ab4d372d1111fd14cef621b17bfb272244",
+        "full_name": "Quantitative Reasoning"
+      },
+      "v1/SNs": {
+        "file": "src/adele/rubrics/data_v1/SNs.txt",
+        "sha256": "e74180e3a2d77d28cfbf9e296b470df41cc763495f116b501a4bcf31b83d75d2",
+        "full_name": "Spatio-physical Reasoning"
+      },
+      "v1/VO": {
+        "file": "src/adele/rubrics/data_v1/VO.txt",
+        "sha256": "57e128551c7ef9fb8a3bbe944751ae5507d08c041a51569a93206efc1b2d4698",
+        "full_name": "Volume"
+      },
+      "v2/PLp": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/PLp.txt",
+        "sha256": "b1c3712bfe571baf1afc8c8a84e81be5dadefc3210e85d5ddaa4022f3bf59615",
+        "full_name": "Planning"
+      },
+      "v2/PLe": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/PLe.txt",
+        "sha256": "ab994dd7d70646f5d00e730ce3b03aa68da2d010059b999c84e0c638f5364e49",
+        "full_name": "Action control and execution"
+      },
+      "v2/PLs": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/PLs.txt",
+        "sha256": "26e29e6458e64cc5f036ed54ea23c905074c2bded190aa785d9b6fb9ec4e5af6",
+        "full_name": "Simulating"
+      },
+      "v2/MSm": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/MSm.txt",
+        "sha256": "9579f3ea29debec754a55c23ae7cd1d4b4aa496ee12c4c11088a46b3074d8f81",
+        "full_name": "Mind Modelling and Social Cognition"
+      },
+      "v2/MSc": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/MSc.txt",
+        "sha256": "3410930631535d8f24f60928caf70362fecda555d96b146d97369eae76780bc0",
+        "full_name": "Communication and social interaction"
+      },
+      "v2/MMe": {
+        "file": "src/adele/rubrics/data_v2/Marko/MMe.txt",
+        "sha256": "b17047c75eba6995bc7d98376fefa5a61dbd1c5c08faacb56e5336f5a2c88e21",
+        "full_name": "Episodic memory"
+      },
+      "v2/MMp": {
+        "file": "src/adele/rubrics/data_v2/Marko/MMp.txt",
+        "sha256": "c2ce8586405f093b5249e90c5048cc2d07143ccd1c05673bc7d51717c5ddc25b",
+        "full_name": "Long-term procedural memory"
+      },
+      "v2/MMs": {
+        "file": "src/adele/rubrics/data_v2/Marko/MMs.txt",
+        "sha256": "0e7a57f913af321646e47bbc2dd5143aa6b571a477b46e616636e6d4e3f21673",
+        "full_name": "Working and short-term memory"
+      }
+    },
+    "prompt": {
+      "builder": "v1-layout-noreason",
+      "function": "adele.annotation.prompts.build_annotation_prompt_v1_layout_noreason",
+      "source_file": "src/adele/annotation/prompts.py",
+      "source_sha256": "4af95b8bf6e4078e4ce7a94f72b1d338df861a2070fbc045e3e986ab264d62b5"
+    },
+    "judge": {
+      "backend": "anthropic-batch",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "repeats": 1,
+      "retry": {
+        "fallback_writer": 1,
+        "unparsed": 1,
+        "refusal": 0,
+        "error": 2,
+        "protocol": 1
+      },
+      "max_tokens": 16000,
+      "folder": "claude-opus-5-5-low",
+      "relay": {},
+      "batch": true,
+      "harness": "subagent-v2-low"
+    },
+    "cells": {
+      "n": 7675,
+      "sha256": "c725cf87a40e0bfa6b601e196d73abb7d2ad4b080d8bbe13f1496340d0c21360"
+    }
+  }
+}

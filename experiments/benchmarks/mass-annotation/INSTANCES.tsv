@@ -26,4 +26,5 @@ taubench-airline	50	65fc1012e99598846ea7376a4262613af2f66e050ffadb7ac603d500ae2c
 terminal-bench-4.0.0	66	66ccf094b35b3ce0e90115623ff4f762e0bba8ef0710711d738f4cf9419e26cd	terminalbench4	1622	6455	1650	3660756	-	instances_terminal-bench-4.0.0.parquet
 terminal-bench-science-0.1	70	0a32c66768dbac26bd8b87b4180276b12906ee423894d259e8a3f54f0aa3581d	registered	3607	13026	490	1400171	-	instances_terminal-bench-science-0.1.parquet
 toolathlon-verified	108	95a42d1c78cdbd76ecfa2fff673582cd79e4a748d6f4f275d6f171bca4e4f843	registered	2307	3608	756	1768021	-	instances_toolathlon-verified.parquet
+usaco	307	6ac5b0a06d8d0e2a68c8445cf0210e82bad3323b526f6dcb1d76b4cab2abc999	registered	2826	5034	2149	5318201	-	instances_usaco.parquet
 weirdml-v2	4	037cce41e3cde29aec2a2bfb716042e048ee3e398c4b339ac9cdcfa710f29c98	registered	4085	4260	28	77451	-	instances_weirdml-v2.parquet
