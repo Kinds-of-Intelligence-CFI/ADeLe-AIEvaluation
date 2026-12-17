@@ -565,6 +565,22 @@ def test_equivalent_paths_are_the_same_file(env):
     assert check(run, tdir)["ok"]
 
 
+def test_records_before_the_first_message_are_skipped(env):
+    from adele.mass.backends.subagent import scan_transcripts
+    run = pinned(env, judge=subagent())
+    tdir = env / "subagents"
+    tdir.mkdir()
+    cell = list(run.cells.index)[0]
+    response = run.response_path(cell, 1)
+    transcript(tdir, "q0", run.prompt_path(cell), response, "x")
+    f = tdir / "agent-q0.jsonl"
+    queued = {"type": "attachment", "attachment": {"type": "queued_command", "prompt": "background"}}
+    f.write_text(json.dumps(queued) + "\n" + f.read_text())
+    t, = scan_transcripts(tdir, run.io_dir)
+    assert (t.prompt_path, t.response_path) == (str(run.prompt_path(cell)), str(response))
+    assert check(run, tdir)["ok"]
+
+
 def test_spec_rejects_bad_chunk_lines(env):
     with pytest.raises(SpecError, match="chunk_lines"):
         load_spec(write_spec(env, judge=subagent(chunk_lines=0)))

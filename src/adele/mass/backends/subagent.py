@@ -59,16 +59,18 @@ def _text(content: Any) -> str:
 
 
 def scan_transcripts(directory: Path, io_dir: Path) -> List[Transcript]:
-    """Every judge transcript under ``directory`` whose first message points at ``io_dir``'s prompts."""
+    """Every judge transcript under ``directory`` whose first message points at ``io_dir``'s prompts. The first
+    message is the first ``user`` record: the harness may put records (e.g. a ``queued_command`` attachment)
+    before it."""
     marker = f"{io_dir}/prompts/"
     out = []
     for f in sorted(Path(directory).rglob("agent-*.jsonl")):
         with open(f, encoding="utf-8") as fh:
-            head = fh.readline()
-            if marker not in head:
-                continue
-            lines = [head] + fh.readlines()
-        first_rec = json.loads(lines[0])
+            lines = fh.readlines()
+        head = next((line for line in lines if json.loads(line).get("type") == "user"), "")
+        if marker not in head:
+            continue
+        first_rec = json.loads(head)
         first = _text(first_rec.get("message", {}).get("content"))
         m = _PATHS.search(first)
         if not m:
