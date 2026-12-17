@@ -1,0 +1,31 @@
+# posttrainbench-np: PostTrainBench (Epoch Benchmark Reviews: v1.1 Verified, 2026-09-09) on the full rubric set: 17 judged
+# v1 + PLp, PLe, PLs, MSm, MSc, MMe, MMp, MMs (Pablo, 2026-12-02: "It is just 28 tasks so why not"). The current repo
+# has 24 tasks (6 target benchmarks x 4 base models; BFCL, itself rated Flawed, was dropped), matching the recent runs.
+# Input: data/instances-posttrainbench, the agent's task prompt rebuilt from the repo's template (agent-neutral). Per-run
+# scores for current models are in HF aisa-group/PostTrainBench-Trajectories (metrics.json); traces stay out of git.
+name = "posttrainbench-np"
+
+[tasks]
+benchmarks = ["posttrainbench"]
+instances_dir = "data/instances-posttrainbench"
+
+[rubrics]
+refs = ["v1/AS", "v1/AT", "v1/CEc", "v1/CEe", "v1/CL", "v1/KNa", "v1/KNc", "v1/KNf", "v1/KNn", "v1/KNs", "v1/MCr", "v1/MCt",
+        "v1/MCu", "v1/QLl", "v1/QLq", "v1/SNs", "v1/VO", "v2/PLp", "v2/PLe", "v2/PLs", "v2/MSm", "v2/MSc", "v2/MMe",
+        "v2/MMp", "v2/MMs"]
+
+[prompt]
+builder = "v1-layout-noreason"
+
+[judge]
+backend = "subagent"
+model = "claude-opus-5-5"
+effort = "low"
+repeats = 1
+retry = { fallback_writer = 1, unparsed = 1 }
+
+[judge.relay]
+dispatcher = "judge-dispatcher-v2-low"
+judge_agent = "adele-judge-v2-low"
+model_alias = "opus"
+batch_size = 100

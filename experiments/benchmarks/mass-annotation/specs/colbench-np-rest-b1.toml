@@ -1,0 +1,31 @@
+# colbench-np-rest-b1: HAL ColBench backend programming, batch 1 of 4 of the 800 tasks not in colbench-np-s200: the rest
+# shuffled with random.Random(20261214) and cut into four random batches of 200 (experiments/benchmarks/hal-data/
+# colbench_rest_b1.csv), so any finished batch is a random sample. Pablo, 2026-12-13: "Yes" to annotating the other 800
+# until weekly usage reaches 95%. Same input, rubrics and judge as colbench-np-s200 (see that spec).
+name = "colbench-np-rest-b1"
+
+[tasks]
+benchmarks = ["colbench-backend"]
+subset = "experiments/benchmarks/hal-data/colbench_rest_b1.csv"
+instances_dir = "data/instances-goal"
+
+[rubrics]
+refs = ["v1/AS", "v1/AT", "v1/CEc", "v1/CEe", "v1/CL", "v1/KNa", "v1/KNc", "v1/KNf", "v1/KNn", "v1/KNs", "v1/MCr", "v1/MCt",
+        "v1/MCu", "v1/QLl", "v1/QLq", "v1/SNs", "v1/VO", "v2/PLp", "v2/PLe", "v2/PLs", "v2/MSm", "v2/MSc", "v2/MMe",
+        "v2/MMp", "v2/MMs"]
+
+[prompt]
+builder = "v1-layout-noreason"
+
+[judge]
+backend = "subagent"
+model = "claude-opus-5-5"
+effort = "low"
+repeats = 1
+retry = { fallback_writer = 1, unparsed = 1 }
+
+[judge.relay]
+dispatcher = "judge-dispatcher-v2-low"
+judge_agent = "adele-judge-v2-low"
+model_alias = "opus"
+batch_size = 100

@@ -1,0 +1,27 @@
+# bulk-w2-arc-rest-np: the ARC-AGI-2 part of bulk-w2-static-rest-np (Pablo, 2026-12-02: annotate the static sets on all
+# dimensions; see that spec for why). Same input as bulk-w2-arc-np: data/instances-arc-wrapped, each grid row on its own
+# line so Read does not cut it.
+name = "bulk-w2-arc-rest-np"
+
+[tasks]
+benchmarks = ["arc-agi-2"]
+instances_dir = "data/instances-arc-wrapped"
+
+[rubrics]
+refs = ["v2/PLp", "v2/PLe", "v2/PLs", "v2/MSc", "v2/MMe", "v2/MMp", "v2/MMs"]
+
+[prompt]
+builder = "v1-layout-noreason"
+
+[judge]
+backend = "subagent"
+model = "claude-opus-5-5"
+effort = "low"
+repeats = 1
+retry = { fallback_writer = 1, unparsed = 1 }
+
+[judge.relay]
+dispatcher = "judge-dispatcher-v2-low"
+judge_agent = "adele-judge-v2-low"
+model_alias = "opus"
+batch_size = 100

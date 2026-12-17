@@ -1,0 +1,31 @@
+# bulk-w2-arc-np: the ARC-AGI-2 part of the bulk-w2-static rescore with the production prompt v1-layout-noreason
+# (Pablo, 2026-11-24: rescore every benchmark with the new prompt; 2026-12-01: run ARC-AGI-2 too, with subagents).
+# Split out of bulk-w2-static-np because Read cuts lines over 2,000 chars and ARC grids were written one grid per line
+# (up to 2,760 chars). Input: data/instances-arc-wrapped, the same instances with each grid row on its own line; the
+# content is unchanged apart from that whitespace (built by a one-off script, checked by stripping whitespace).
+# Same tasks and rubrics as bulk-w2-static (all 120 public-eval tasks; 17 judged v1 rubrics plus v2 MSm).
+name = "bulk-w2-arc-np"
+
+[tasks]
+benchmarks = ["arc-agi-2"]
+instances_dir = "data/instances-arc-wrapped"
+
+[rubrics]
+refs = ["v1/AS", "v1/AT", "v1/CEc", "v1/CEe", "v1/CL", "v1/KNa", "v1/KNc", "v1/KNf", "v1/KNn", "v1/KNs", "v1/MCr", "v1/MCt",
+        "v1/MCu", "v1/QLl", "v1/QLq", "v1/SNs", "v1/VO", "v2/MSm"]
+
+[prompt]
+builder = "v1-layout-noreason"
+
+[judge]
+backend = "subagent"
+model = "claude-opus-5-5"
+effort = "low"
+repeats = 1
+retry = { fallback_writer = 1, unparsed = 1 }
+
+[judge.relay]
+dispatcher = "judge-dispatcher-v2-low"
+judge_agent = "adele-judge-v2-low"
+model_alias = "opus"
+batch_size = 100
