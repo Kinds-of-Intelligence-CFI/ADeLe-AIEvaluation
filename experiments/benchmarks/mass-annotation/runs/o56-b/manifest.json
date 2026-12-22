@@ -1,0 +1,372 @@
+{
+  "run": "o56-b",
+  "created_at": "2026-12-22T07:09:24+00:00",
+  "spec_file": "experiments/benchmarks/mass-annotation/specs/o56-b.toml",
+  "git": {
+    "commit": "da90824fd37e8bc86b3f05d099f47df474e35474",
+    "dirty_tracked_files": [
+      "M experiments/benchmarks/panel/COVERAGE.md",
+      " M experiments/benchmarks/panel/README.md",
+      " M experiments/benchmarks/panel/build.py",
+      " M experiments/benchmarks/panel/coverage.csv",
+      " M experiments/benchmarks/panel/models.csv",
+      " M experiments/benchmarks/panel/tasks.csv",
+      " M src/adele/mass/check.py",
+      " M src/adele/mass/cli.py",
+      " M src/adele/results/sources/harbor_hub.py",
+      " M tests/test_mass.py"
+    ]
+  },
+  "judge_agents": {
+    "judge-dispatcher-v2-low": {
+      "file": "~/Developer/ADELE/.claude/agents/judge-dispatcher-v2-low.md",
+      "sha256": "f6b61800f4aed337baa25592f611fdfaafe45bef43e2217c4a2f43df2f898d68"
+    },
+    "adele-judge-v2-low": {
+      "file": "~/Developer/ADELE/.claude/agents/adele-judge-v2-low.md",
+      "sha256": "bfe3d53cfeb11ae8df8a66b6278aa2affda014e71eedcd75f8f7b2a855f714d8"
+    }
+  },
+  "frozen": {
+    "spec": {
+      "sha256": "7ffe7f744343c5f1c149aa2c4cf86e0bb7e404549f0b8d77e8808393a74ec7a2",
+      "content": "# opus-5-6-bridge (experiments/benchmarks/opus-5-6-bridge), half b: Opus 5.6 low on cells Opus 5.5 low\n# already labelled, same prompts and agents (Pablo, 2026-12-22).\nname = \"o56-b\"\n\n[tasks]\nbenchmarks = [\"aa-omniscience-v1.1\", \"arc-agi-2\", \"arxivmath\", \"brokenarxiv\", \"colbench-backend\", \"cooperbench\", \"corebench-hard\", \"deepswe-v1.1\", \"eqbench4\", \"frontierswe-v2\", \"gaia\", \"gaia2\", \"gamearena\", \"gdpx-public\", \"gpqa-diamond\", \"posttrainbench\", \"programbench\", \"rivercross-search\", \"scicode\", \"scienceagentbench\", \"swe-bench-verified\", \"tau2-airline\", \"tau2-banking_knowledge\", \"tau2-retail\", \"taubench-airline\", \"terminal-bench-2.1\", \"terminal-bench-4.0.0\", \"terminal-bench-science-0.1\"]\nsubset = \"experiments/benchmarks/opus-5-6-bridge/subset_b.csv\"\ninstances_dir = \"data/instances-o56\"\n\n[rubrics]\nrefs = [\"v1/AS\", \"v1/AT\", \"v1/CEc\", \"v1/CEe\", \"v1/CL\", \"v1/KNa\", \"v1/KNc\", \"v1/KNf\", \"v1/KNn\", \"v1/KNs\", \"v1/MCr\", \"v1/MCt\", \"v1/MCu\", \"v1/QLl\", \"v1/QLq\", \"v1/SNs\", \"v1/VO\", \"v2/MMe\", \"v2/MMp\", \"v2/MMs\", \"v2/MSc\", \"v2/MSm\", \"v2/PLe\", \"v2/PLp\", \"v2/PLs\"]\n\n[prompt]\nbuilder = \"v1-layout-noreason\"\n\n[judge]\nbackend = \"subagent\"\nmodel = \"claude-opus-5-6\"\neffort = \"low\"\nrepeats = 1\nretry = { fallback_writer = 1, unparsed = 1 }\n\n[judge.relay]\ndispatcher = \"judge-dispatcher-v2-low\"\njudge_agent = \"adele-judge-v2-low\"\nmodel_alias = \"opus\"\nbatch_size = 100\n"
+    },
+    "tasks": {
+      "benchmarks": {
+        "aa-omniscience-v1.1": {
+          "file": "instances_aa-omniscience-v1.1.parquet",
+          "file_sha256": "732088550bbc5942b72fd9f723385e3b043b5ad7b61f3460c773f7696d0bfdcf",
+          "frame_sha256": "9e85f6beb87a9c9eaeb179a131498b54d4f27daaed2ed84fda32a5429c836562",
+          "n_selected": 5
+        },
+        "arc-agi-2": {
+          "file": "instances_arc-agi-2.parquet",
+          "file_sha256": "1650d6f1a32c4b6dd31527c054f13908089364269b54ad937919f181c78732bb",
+          "frame_sha256": "1d1169f7d5c6ef1305b94dc14284d1d68a9152e11ae21371072aa2e8d8cc4d28",
+          "n_selected": 5
+        },
+        "arxivmath": {
+          "file": "instances_arxivmath.parquet",
+          "file_sha256": "6b93c1f02ce127712565617657e9db69efd78eb044c9e5753fa3588167fc906c",
+          "frame_sha256": "631bd146418bff5be1f23bef97e6d367033289cd3019fe4c04f0261413a5cb8b",
+          "n_selected": 5
+        },
+        "brokenarxiv": {
+          "file": "instances_brokenarxiv.parquet",
+          "file_sha256": "b9f4f2475ed96ac8f98f9dcba83c29c28abacb9222d6f45b7fe3b43a575d9373",
+          "frame_sha256": "e7b79bc4219c8d9469986d38475f62d3313d824e0c9e2f5f9f991722f486ccbc",
+          "n_selected": 5
+        },
+        "colbench-backend": {
+          "file": "instances_colbench-backend.parquet",
+          "file_sha256": "761a7cd099504c1335eee6629bef002f9344b8944dee07c749d62f04da342d3f",
+          "frame_sha256": "a55e35022b906c69ebf15494729703d30ae18cc11ce6a53fb2366418d0134a21",
+          "n_selected": 5
+        },
+        "cooperbench": {
+          "file": "instances_cooperbench.parquet",
+          "file_sha256": "8f2b875b4c39cc6c885def320181b24d3aa3494caf606410916e29d37fa42691",
+          "frame_sha256": "3e9b03240d853d3b15f5a3ee941dcb2b5221c7697e2ec7ad1da9ad94a51941f7",
+          "n_selected": 5
+        },
+        "corebench-hard": {
+          "file": "instances_corebench-hard.parquet",
+          "file_sha256": "2dc00a23f08d9ba058324e26f629227f5e44d1a073f7ce83d5e4ede463cff312",
+          "frame_sha256": "58c79039efe752889e4125804c9a36d8d40c300aeac3c0b3616e69fff5fc0ec4",
+          "n_selected": 5
+        },
+        "deepswe-v1.1": {
+          "file": "instances_deepswe-v1.1.parquet",
+          "file_sha256": "942dc409f08268bff83f9cf97b31cd044c38220089ad1d6041918b0916835035",
+          "frame_sha256": "273b679d008890636e07ffba86bcc43609a3ce30a23ac68a3d70f64d4fa921cc",
+          "n_selected": 5
+        },
+        "eqbench4": {
+          "file": "instances_eqbench4.parquet",
+          "file_sha256": "2d690e9279eda9be3e1db73ca8087fb2f71fb163c7add1a634715e5243b672cd",
+          "frame_sha256": "d0a3ac4fa926012095644406791a54e501c1ef619f3a842abc3883655615eae4",
+          "n_selected": 5
+        },
+        "frontierswe-v2": {
+          "file": "instances_frontierswe-v2.parquet",
+          "file_sha256": "2e814d80439e70818673b561d3e107dfd5c955c0b27d965331995b8f2a09a2ac",
+          "frame_sha256": "0168a7ee23b6dd8c13f06401ee7f183d09b9bce35e6ad34fa4821be8754392e2",
+          "n_selected": 5
+        },
+        "gaia": {
+          "file": "instances_gaia.parquet",
+          "file_sha256": "4565959d36cad0a3d4076e8ec10b6a778996a1504c4c63f658a381ed3f55ac2f",
+          "frame_sha256": "a0b3e5c192432a7c57f3d168bf21ea4663091ce98006013dc93a9268f8695f59",
+          "n_selected": 5
+        },
+        "gaia2": {
+          "file": "instances_gaia2.parquet",
+          "file_sha256": "39fa775b293e633d148d64395a5b1dea175ab43271f46553a97ef214f2b01014",
+          "frame_sha256": "9a4a289e5713055f647bc036f4aa552e4015e783689a9102a37b0afd77fbf243",
+          "n_selected": 5
+        },
+        "gamearena": {
+          "file": "instances_gamearena.parquet",
+          "file_sha256": "2888480d269ceae9614edb1cfb591ca87e00d4e1f862c15769c6e6c559fe4205",
+          "frame_sha256": "753c4414d16caedf04af4f23f36c2f83133df97650630df766fbd41650893417",
+          "n_selected": 5
+        },
+        "gdpx-public": {
+          "file": "instances_gdpx-public.parquet",
+          "file_sha256": "6f8a0580a57ea255b6fd836cb35d10e87f07670ab0ecb3fce206f6f3f7b0696a",
+          "frame_sha256": "2cd89e22392b5e47a361937be38e9397d4f79c443a612817559242b08bbb84d9",
+          "n_selected": 5
+        },
+        "gpqa-diamond": {
+          "file": "instances_gpqa-diamond.parquet",
+          "file_sha256": "94a9012821796bfc07c495436090a6734433effbe726d3ca14f4e04ff00b2ccc",
+          "frame_sha256": "17b3f046c120eb2a1a4b2980896a5807a92f862f816b0402c3f444b3cfc8f2e1",
+          "n_selected": 5
+        },
+        "posttrainbench": {
+          "file": "instances_posttrainbench.parquet",
+          "file_sha256": "5ce7d0721d79f53cad2567925517b9d4d6a9a139890d1ba7e3764005386e2f9a",
+          "frame_sha256": "99aef484803a925f4c6a077ee49d13228df91d73e1a2b3cf4acf3bfd5b98c9da",
+          "n_selected": 5
+        },
+        "programbench": {
+          "file": "instances_programbench.parquet",
+          "file_sha256": "961814724fd8de17c7094e073639f09315c9fe22bd28b319a5a237181b2dacae",
+          "frame_sha256": "7611ed07ea4727482b9cc497b10394b4493aff3bfce87899ffa38c496674fa67",
+          "n_selected": 5
+        },
+        "rivercross-search": {
+          "file": "instances_rivercross-search.parquet",
+          "file_sha256": "0585aa9462a6642207c6060c1f3e3e3f0d9611f7b15d9e1a6bb859a6c47f4684",
+          "frame_sha256": "922a9ba67bb9e00d21fc83e8fe5c71514cfa964b71753660a7ea1bd254eb09c2",
+          "n_selected": 5
+        },
+        "scicode": {
+          "file": "instances_scicode.parquet",
+          "file_sha256": "882b7247e1f3f96e08782c788c155656b4c3cc0bec089854feccf9c1a52537f0",
+          "frame_sha256": "51771456613df8a75c0a8e0ad0dd3c6e749e42b8135f6a54fc8f97e2b9446a04",
+          "n_selected": 5
+        },
+        "scienceagentbench": {
+          "file": "instances_scienceagentbench.parquet",
+          "file_sha256": "d3fcad50c27f1f4d7fce8c7349b20e04d6a26d1d1a17edbded1b094c66282d45",
+          "frame_sha256": "b522b72815b0c27a0bc911b422b63360d34b3d4bcd4d6206e80a61a13f1b91df",
+          "n_selected": 5
+        },
+        "swe-bench-verified": {
+          "file": "instances_swe-bench-verified.parquet",
+          "file_sha256": "9dd3f2770cfadb35cd11ab7915d01e546d6736b1f0ccb8049bf913269e212203",
+          "frame_sha256": "1c38f928c845bd70532c15da211ddbeef98289665d4d0f91ae60cfffde336b10",
+          "n_selected": 5
+        },
+        "tau2-airline": {
+          "file": "instances_tau2-airline.csv",
+          "file_sha256": "d35bad3b5e0fa686b7801f4357092440a98d23599948f2cdd0e1a56026800925",
+          "frame_sha256": "1fa01e9b322fe5e30754acf521e1f664a0a1f8f0b7424eea0a4441b38c8843ce",
+          "n_selected": 5
+        },
+        "tau2-banking_knowledge": {
+          "file": "instances_tau2-banking_knowledge.csv",
+          "file_sha256": "f048db72be0227a1555533acf5cc22383dd43ea00401e6a1407f45ea9bca9f29",
+          "frame_sha256": "f048db72be0227a1555533acf5cc22383dd43ea00401e6a1407f45ea9bca9f29",
+          "n_selected": 5
+        },
+        "tau2-retail": {
+          "file": "instances_tau2-retail.csv",
+          "file_sha256": "26c2a789370e4925d2619672c5b4d5e4b3c20ec3e81fa2bb1ed797a92531bbe8",
+          "frame_sha256": "186fec273d8814911b7f5213683e207872943421bb07d0c02da8f332026b8177",
+          "n_selected": 5
+        },
+        "taubench-airline": {
+          "file": "instances_taubench-airline.parquet",
+          "file_sha256": "69a9f25fae951b044db389a428ff2ada8fa9f0ae72246a46fda910db49fee001",
+          "frame_sha256": "65fc1012e99598846ea7376a4262613af2f66e050ffadb7ac603d500ae2ce3bf",
+          "n_selected": 5
+        },
+        "terminal-bench-2.1": {
+          "file": "instances_terminal-bench-2.1.parquet",
+          "file_sha256": "64f2c99fc19a1853e46499e06a64c84111aa6e723161333e20a88350e3bee994",
+          "frame_sha256": "c9ac30cda8bfe03ea250ecf957d270c6fe756ad16a760e05a05eb1c8f0d6095d",
+          "n_selected": 5
+        },
+        "terminal-bench-4.0.0": {
+          "file": "instances_terminal-bench-4.0.0.parquet",
+          "file_sha256": "9060474c7e7ee053181ab852c2c8c952ce80245df285764ba70cecadb07b3fa2",
+          "frame_sha256": "3b67f438d314f862eeb4b272854a7a0422097ef82438142d8a3bdb609f9413c8",
+          "n_selected": 5
+        },
+        "terminal-bench-science-0.1": {
+          "file": "instances_terminal-bench-science-0.1.parquet",
+          "file_sha256": "6488d3c849e5bdc9577a1e5c9c4a3407a6003e396d568357ad84b4194ca47a76",
+          "frame_sha256": "d122361335c4d0a89cb59c80e36ff407d690a17b0ce6c5772ad0df872d999c18",
+          "n_selected": 5
+        }
+      },
+      "subset": {
+        "file": "experiments/benchmarks/opus-5-6-bridge/subset_b.csv",
+        "sha256": "9cbbd55db07fd955ff658d6e612b8e9b81dc1b56b64f30272e3d5ffdc9203102",
+        "n_ids": 140
+      }
+    },
+    "rubrics": {
+      "v1/AS": {
+        "file": "src/adele/rubrics/data_v1/AS.txt",
+        "sha256": "78da6e87943618886a06ac6f69eaff625544183ba831707274b56aac93d51776",
+        "full_name": "Attention and Scan"
+      },
+      "v1/AT": {
+        "file": "src/adele/rubrics/data_v1/AT.txt",
+        "sha256": "5862dd72f661fb6ea0e08b66bc7a877de1951a9285ee6fdf3defd8dfa8602479",
+        "full_name": "Atypicality"
+      },
+      "v1/CEc": {
+        "file": "src/adele/rubrics/data_v1/CEc.txt",
+        "sha256": "79979eaf4d6bc192317247533458bcf6e2caccdd450c35a07d254a48a8bc331e",
+        "full_name": "Verbal Comprehension"
+      },
+      "v1/CEe": {
+        "file": "src/adele/rubrics/data_v1/CEe.txt",
+        "sha256": "9014ce7264f4fb04d2614822228b3e3cf8698b576bd97b34cbb1511978961798",
+        "full_name": "Verbal Expression"
+      },
+      "v1/CL": {
+        "file": "src/adele/rubrics/data_v1/CL.txt",
+        "sha256": "bc150489d16affeada2c9593682e73838b9e50545559f3c0195c10da5b224372",
+        "full_name": "Conceptualisation, Learning and Abstraction"
+      },
+      "v1/KNa": {
+        "file": "src/adele/rubrics/data_v1/KNa.txt",
+        "sha256": "de9eacb9605178dd11ce97ae1d2b03a72e1f134646bc63b941af57c319920f54",
+        "full_name": "Knowledge of Applied Sciences"
+      },
+      "v1/KNc": {
+        "file": "src/adele/rubrics/data_v1/KNc.txt",
+        "sha256": "2c729cdea7233b214ec09b9c69eefa84c0379786620b48e5ad6301dc01ba2e8d",
+        "full_name": "Customary Everyday Knowledge"
+      },
+      "v1/KNf": {
+        "file": "src/adele/rubrics/data_v1/KNf.txt",
+        "sha256": "3811485eb0e14ae8b5879d295a84c030d4fad209c5030b2d41d7bdce90449cc5",
+        "full_name": "Knowledge of Formal Sciences"
+      },
+      "v1/KNn": {
+        "file": "src/adele/rubrics/data_v1/KNn.txt",
+        "sha256": "0f8541e4d857a3db8386e4ba6ef41a516766f96b30d6867df736a1e19d14c145",
+        "full_name": "Knowledge of Natural Sciences"
+      },
+      "v1/KNs": {
+        "file": "src/adele/rubrics/data_v1/KNs.txt",
+        "sha256": "ee7169f687297b3eca44d632b3c2f5d9f3f14dbb49dbd4355e5d9e36abbd23fb",
+        "full_name": "Knowledge of Social Sciences"
+      },
+      "v1/MCr": {
+        "file": "src/adele/rubrics/data_v1/MCr.txt",
+        "sha256": "340c9f2f77b6b61290713bc0ab2c23ac42e42a3fd12293a63c3e2a204d0cf390",
+        "full_name": "Identifying Relevant Information"
+      },
+      "v1/MCt": {
+        "file": "src/adele/rubrics/data_v1/MCt.txt",
+        "sha256": "cad1febd3705c2f253737988246cb7ab9415efe9bb68b44a61e460894e0fc2e6",
+        "full_name": "Critical Thinking Processes"
+      },
+      "v1/MCu": {
+        "file": "src/adele/rubrics/data_v1/MCu.txt",
+        "sha256": "4c136dd9aef4acb6c0be7abd22a6ab7ba5e29f26dddd20e836eb9ede9c4407a9",
+        "full_name": "Calibrating Knowns and Unknowns"
+      },
+      "v1/QLl": {
+        "file": "src/adele/rubrics/data_v1/QLl.txt",
+        "sha256": "113b0a0203409f5c83b3c3d09345c0b71252e23098ef0de280ef6ae488bc89f2",
+        "full_name": "Logical Reasoning"
+      },
+      "v1/QLq": {
+        "file": "src/adele/rubrics/data_v1/QLq.txt",
+        "sha256": "af7dd2a3794acb9de8f8d06a12f7b2ab4d372d1111fd14cef621b17bfb272244",
+        "full_name": "Quantitative Reasoning"
+      },
+      "v1/SNs": {
+        "file": "src/adele/rubrics/data_v1/SNs.txt",
+        "sha256": "e74180e3a2d77d28cfbf9e296b470df41cc763495f116b501a4bcf31b83d75d2",
+        "full_name": "Spatio-physical Reasoning"
+      },
+      "v1/VO": {
+        "file": "src/adele/rubrics/data_v1/VO.txt",
+        "sha256": "57e128551c7ef9fb8a3bbe944751ae5507d08c041a51569a93206efc1b2d4698",
+        "full_name": "Volume"
+      },
+      "v2/MMe": {
+        "file": "src/adele/rubrics/data_v2/Marko/MMe.txt",
+        "sha256": "b17047c75eba6995bc7d98376fefa5a61dbd1c5c08faacb56e5336f5a2c88e21",
+        "full_name": "Episodic memory"
+      },
+      "v2/MMp": {
+        "file": "src/adele/rubrics/data_v2/Marko/MMp.txt",
+        "sha256": "c2ce8586405f093b5249e90c5048cc2d07143ccd1c05673bc7d51717c5ddc25b",
+        "full_name": "Long-term procedural memory"
+      },
+      "v2/MMs": {
+        "file": "src/adele/rubrics/data_v2/Marko/MMs.txt",
+        "sha256": "0e7a57f913af321646e47bbc2dd5143aa6b571a477b46e616636e6d4e3f21673",
+        "full_name": "Working and short-term memory"
+      },
+      "v2/MSc": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/MSc.txt",
+        "sha256": "3410930631535d8f24f60928caf70362fecda555d96b146d97369eae76780bc0",
+        "full_name": "Communication and social interaction"
+      },
+      "v2/MSm": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/MSm.txt",
+        "sha256": "9579f3ea29debec754a55c23ae7cd1d4b4aa496ee12c4c11088a46b3074d8f81",
+        "full_name": "Mind Modelling and Social Cognition"
+      },
+      "v2/PLe": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/PLe.txt",
+        "sha256": "ab994dd7d70646f5d00e730ce3b03aa68da2d010059b999c84e0c638f5364e49",
+        "full_name": "Action control and execution"
+      },
+      "v2/PLp": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/PLp.txt",
+        "sha256": "b1c3712bfe571baf1afc8c8a84e81be5dadefc3210e85d5ddaa4022f3bf59615",
+        "full_name": "Planning"
+      },
+      "v2/PLs": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/PLs.txt",
+        "sha256": "26e29e6458e64cc5f036ed54ea23c905074c2bded190aa785d9b6fb9ec4e5af6",
+        "full_name": "Simulating"
+      }
+    },
+    "prompt": {
+      "builder": "v1-layout-noreason",
+      "function": "adele.annotation.prompts.build_annotation_prompt_v1_layout_noreason",
+      "source_file": "src/adele/annotation/prompts.py",
+      "source_sha256": "4af95b8bf6e4078e4ce7a94f72b1d338df861a2070fbc045e3e986ab264d62b5"
+    },
+    "judge": {
+      "backend": "subagent",
+      "model": "claude-opus-5-6",
+      "effort": "low",
+      "repeats": 1,
+      "retry": {
+        "fallback_writer": 1,
+        "unparsed": 1,
+        "refusal": 1,
+        "error": 1,
+        "protocol": 1
+      },
+      "max_tokens": 16000,
+      "folder": "opus-low",
+      "relay": {
+        "dispatcher": "judge-dispatcher-v2-low",
+        "judge_agent": "adele-judge-v2-low",
+        "model_alias": "opus",
+        "batch_size": 100
+      },
+      "batch": true
+    },
+    "cells": {
+      "n": 3500,
+      "sha256": "3866c366a7b4501624a7bd459eab1795784203bdaef5380502cccb0842a92390"
+    }
+  }
+}

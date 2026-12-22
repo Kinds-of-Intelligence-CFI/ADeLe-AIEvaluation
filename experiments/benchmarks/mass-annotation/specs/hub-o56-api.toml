@@ -1,0 +1,23 @@
+# hub-o56-api: Opus 5.6 low on four of the five new sets (hub-sets), on the December API credit ($76; Pablo, 2026-12-22).
+# CoworkerBench is left for the subscription: its long prompts cost about three times as much per label.
+name = "hub-o56-api"
+
+[tasks]
+benchmarks = ["lhtb-2.0", "enterprise-bench-2.0", "swe-marathon-v1.0", "backofficebench"]
+instances_dir = "data/instances-hub"
+
+[rubrics]
+refs = ["v1/AS", "v1/AT", "v1/CEc", "v1/CEe", "v1/CL", "v1/KNa", "v1/KNc", "v1/KNf", "v1/KNn", "v1/KNs", "v1/MCr", "v1/MCt",
+        "v1/MCu", "v1/QLl", "v1/QLq", "v1/SNs", "v1/VO", "v2/PLp", "v2/PLe", "v2/PLs", "v2/MSm", "v2/MSc", "v2/MMe",
+        "v2/MMp", "v2/MMs"]
+
+[prompt]
+builder = "v1-layout-noreason"
+
+[judge]
+backend = "anthropic-batch"
+model = "claude-opus-5-6"
+effort = "low"
+harness = "subagent-v2-low"
+repeats = 1
+retry = { fallback_writer = 1, unparsed = 1, refusal = 0, error = 2 }
