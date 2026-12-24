@@ -1,0 +1,155 @@
+{
+  "run": "mem-code-np",
+  "created_at": "2026-12-01T19:57:40+00:00",
+  "spec_file": "experiments/benchmarks/mass-annotation/specs/mem-code-np.toml",
+  "git": {
+    "commit": "514b20618266681c9415ad29f42646b18916b57d",
+    "dirty_tracked_files": [
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/manifest.json",
+      "M  experiments/benchmarks/mass-annotation/runs/w1v1-other/labels.csv",
+      "M  experiments/benchmarks/mass-annotation/runs/w1v1-other/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/specs/goal-visible-np-long.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/goal-visible-np.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/social-np-cooperbench.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/social-np-eqbench4.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/social-np-gamearena.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/tau2-goal-np-long.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/tau2-goal-np.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/w1v1-swe-np.toml",
+      " M src/adele/mass/check.py",
+      " M src/adele/mass/cli.py",
+      " M tests/test_mass.py"
+    ]
+  },
+  "judge_agents": {
+    "judge-dispatcher-v2-low": {
+      "file": "~/Developer/ADELE/.claude/agents/judge-dispatcher-v2-low.md",
+      "sha256": "f6b61800f4aed337baa25592f611fdfaafe45bef43e2217c4a2f43df2f898d68"
+    },
+    "adele-judge-v2-low": {
+      "file": "~/Developer/ADELE/.claude/agents/adele-judge-v2-low.md",
+      "sha256": "bfe3d53cfeb11ae8df8a66b6278aa2affda014e71eedcd75f8f7b2a855f714d8"
+    }
+  },
+  "frozen": {
+    "spec": {
+      "sha256": "c93bda4ebf598c311730296d79aaad1ceaf81243ca0496535ff3edecbc9fcfeb",
+      "content": "# mem-code-np: Marko's memory rubrics (MMe, MMp, MMs) on the same tasks, inputs and judge as w1v1-code-np (Pablo, 2026-12-01: \"Yes, add memory\", run on\n# subagents now; this overrides bulk-w1-memory.toml's wait for the team and gate 3). Only the name and rubrics differ from w1v1-code-np.\nname = \"mem-code-np\"\n\n[tasks]\nbenchmarks = [\"deepswe-v1.1\", \"frontierswe-v2\", \"programbench\", \"terminal-bench-4.0.0\", \"terminal-bench-science-0.1\"]\nsubset = \"experiments/benchmarks/wave1-v1/subset_code.csv\"\ninstances_dir = \"data/instances-goal\"\n\n[rubrics]\nrefs = [\"v2/MMe\", \"v2/MMp\", \"v2/MMs\"]\n\n[prompt]\nbuilder = \"v1-layout-noreason\"\n\n[judge]\nbackend = \"subagent\"\nmodel = \"claude-opus-5-5\"\neffort = \"low\"\nrepeats = 1\nretry = { fallback_writer = 1, unparsed = 1 }\n\n[judge.relay]\ndispatcher = \"judge-dispatcher-v2-low\"\njudge_agent = \"adele-judge-v2-low\"\nmodel_alias = \"opus\"\nbatch_size = 100\n"
+    },
+    "tasks": {
+      "benchmarks": {
+        "deepswe-v1.1": {
+          "file": "instances_deepswe-v1.1.parquet",
+          "file_sha256": "942dc409f08268bff83f9cf97b31cd044c38220089ad1d6041918b0916835035",
+          "frame_sha256": "273b679d008890636e07ffba86bcc43609a3ce30a23ac68a3d70f64d4fa921cc",
+          "n_selected": 90
+        },
+        "frontierswe-v2": {
+          "file": "instances_frontierswe-v2.parquet",
+          "file_sha256": "2e814d80439e70818673b561d3e107dfd5c955c0b27d965331995b8f2a09a2ac",
+          "frame_sha256": "0168a7ee23b6dd8c13f06401ee7f183d09b9bce35e6ad34fa4821be8754392e2",
+          "n_selected": 19
+        },
+        "programbench": {
+          "file": "instances_programbench.parquet",
+          "file_sha256": "961814724fd8de17c7094e073639f09315c9fe22bd28b319a5a237181b2dacae",
+          "frame_sha256": "7611ed07ea4727482b9cc497b10394b4493aff3bfce87899ffa38c496674fa67",
+          "n_selected": 116
+        },
+        "terminal-bench-4.0.0": {
+          "file": "instances_terminal-bench-4.0.0.parquet",
+          "file_sha256": "9060474c7e7ee053181ab852c2c8c952ce80245df285764ba70cecadb07b3fa2",
+          "frame_sha256": "3b67f438d314f862eeb4b272854a7a0422097ef82438142d8a3bdb609f9413c8",
+          "n_selected": 35
+        },
+        "terminal-bench-science-0.1": {
+          "file": "instances_terminal-bench-science-0.1.parquet",
+          "file_sha256": "6488d3c849e5bdc9577a1e5c9c4a3407a6003e396d568357ad84b4194ca47a76",
+          "frame_sha256": "d122361335c4d0a89cb59c80e36ff407d690a17b0ce6c5772ad0df872d999c18",
+          "n_selected": 70
+        }
+      },
+      "subset": {
+        "file": "experiments/benchmarks/wave1-v1/subset_code.csv",
+        "sha256": "fcbf58893cec04b701d46f4925ec16ce2fb4c0d5a02f62776c5cc49550624a9a",
+        "n_ids": 330
+      }
+    },
+    "rubrics": {
+      "v2/MMe": {
+        "file": "src/adele/rubrics/data_v2/Marko/MMe.txt",
+        "sha256": "b17047c75eba6995bc7d98376fefa5a61dbd1c5c08faacb56e5336f5a2c88e21",
+        "full_name": "Episodic memory"
+      },
+      "v2/MMp": {
+        "file": "src/adele/rubrics/data_v2/Marko/MMp.txt",
+        "sha256": "c2ce8586405f093b5249e90c5048cc2d07143ccd1c05673bc7d51717c5ddc25b",
+        "full_name": "Long-term procedural memory"
+      },
+      "v2/MMs": {
+        "file": "src/adele/rubrics/data_v2/Marko/MMs.txt",
+        "sha256": "0e7a57f913af321646e47bbc2dd5143aa6b571a477b46e616636e6d4e3f21673",
+        "full_name": "Working and short-term memory"
+      }
+    },
+    "prompt": {
+      "builder": "v1-layout-noreason",
+      "function": "adele.annotation.prompts.build_annotation_prompt_v1_layout_noreason",
+      "source_file": "src/adele/annotation/prompts.py",
+      "source_sha256": "4af95b8bf6e4078e4ce7a94f72b1d338df861a2070fbc045e3e986ab264d62b5"
+    },
+    "judge": {
+      "backend": "subagent",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "repeats": 1,
+      "retry": {
+        "fallback_writer": 1,
+        "unparsed": 1,
+        "refusal": 1,
+        "error": 1,
+        "protocol": 1
+      },
+      "max_tokens": 16000,
+      "folder": "opus-low",
+      "relay": {
+        "dispatcher": "judge-dispatcher-v2-low",
+        "judge_agent": "adele-judge-v2-low",
+        "model_alias": "opus",
+        "batch_size": 100
+      },
+      "batch": true
+    },
+    "cells": {
+      "n": 990,
+      "sha256": "dcc401f295a6cdd3348f463fcc971c876fe637aa47d513fa503c8b6ec7b4d390"
+    }
+  }
+}

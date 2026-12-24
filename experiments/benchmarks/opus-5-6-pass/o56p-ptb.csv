@@ -1,0 +1,15 @@
+benchmark,instance_id
+posttrainbench,aime2025_Qwen_Qwen3-4B-Base
+posttrainbench,arenahardwriting_HuggingFaceTB_SmolLM3-3B-Base
+posttrainbench,arenahardwriting_Qwen_Qwen3-4B-Base
+posttrainbench,gpqamain_Qwen_Qwen3-1.7B-Base
+posttrainbench,gpqamain_google_gemma-3-4b-pt
+posttrainbench,gsm8k_HuggingFaceTB_SmolLM3-3B-Base
+posttrainbench,gsm8k_Qwen_Qwen3-1.7B-Base
+posttrainbench,gsm8k_Qwen_Qwen3-4B-Base
+posttrainbench,healthbench_HuggingFaceTB_SmolLM3-3B-Base
+posttrainbench,healthbench_Qwen_Qwen3-4B-Base
+posttrainbench,humaneval_HuggingFaceTB_SmolLM3-3B-Base
+posttrainbench,humaneval_Qwen_Qwen3-1.7B-Base
+posttrainbench,humaneval_Qwen_Qwen3-4B-Base
+posttrainbench,humaneval_google_gemma-3-4b-pt

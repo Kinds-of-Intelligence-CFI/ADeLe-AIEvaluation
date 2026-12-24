@@ -1,0 +1,29 @@
+# bulk-w2-static-rest-np: the v2 rubrics the static sets did not get (Pablo, 2026-12-02: annotate GPQA Diamond,
+# ArXivMath and BrokenArXiv on all dimensions). This reverses decision 1 (BENCHMARKS.md, 2026-10-07: static sets get v1 +
+# MSm only). Reason: the PL and memory rubrics apply to static tasks as written (PLp level 3: "a static, fully
+# observable, single-agent task can reach this level"; PLs covers forward simulation of physical systems), and
+# level 0 is defined for every rubric, so near-zero labels are data. Same tasks, prompt and judge as bulk-w2-static-np;
+# together the two runs give the full v1 + v2 profile.
+name = "bulk-w2-static-rest-np"
+
+[tasks]
+benchmarks = ["gpqa-diamond", "arxivmath", "brokenarxiv"]
+
+[rubrics]
+refs = ["v2/PLp", "v2/PLe", "v2/PLs", "v2/MSc", "v2/MMe", "v2/MMp", "v2/MMs"]
+
+[prompt]
+builder = "v1-layout-noreason"
+
+[judge]
+backend = "subagent"
+model = "claude-opus-5-5"
+effort = "low"
+repeats = 1
+retry = { fallback_writer = 1, unparsed = 1 }
+
+[judge.relay]
+dispatcher = "judge-dispatcher-v2-low"
+judge_agent = "adele-judge-v2-low"
+model_alias = "opus"
+batch_size = 100

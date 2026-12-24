@@ -1,0 +1,27 @@
+# opus-5-6-bridge (experiments/benchmarks/opus-5-6-bridge), half a: Opus 5.6 low on cells Opus 5.5 low
+# already labelled, same prompts and agents (Pablo, 2026-12-22).
+name = "o56-a"
+
+[tasks]
+benchmarks = ["aa-omniscience-v1.1", "arc-agi-2", "arxivmath", "brokenarxiv", "colbench-backend", "cooperbench", "corebench-hard", "deepswe-v1.1", "eqbench4", "frontierswe-v2", "gaia", "gaia2", "gamearena", "gdpx-public", "gpqa-diamond", "posttrainbench", "programbench", "rivercross-search", "scicode", "scienceagentbench", "swe-bench-verified", "tau2-airline", "tau2-banking_knowledge", "tau2-retail", "taubench-airline", "terminal-bench-2.1", "terminal-bench-4.0.0", "terminal-bench-science-0.1"]
+subset = "experiments/benchmarks/opus-5-6-bridge/subset_a.csv"
+instances_dir = "data/instances-o56"
+
+[rubrics]
+refs = ["v1/AS", "v1/AT", "v1/CEc", "v1/CEe", "v1/CL", "v1/KNa", "v1/KNc", "v1/KNf", "v1/KNn", "v1/KNs", "v1/MCr", "v1/MCt", "v1/MCu", "v1/QLl", "v1/QLq", "v1/SNs", "v1/VO", "v2/MMe", "v2/MMp", "v2/MMs", "v2/MSc", "v2/MSm", "v2/PLe", "v2/PLp", "v2/PLs"]
+
+[prompt]
+builder = "v1-layout-noreason"
+
+[judge]
+backend = "subagent"
+model = "claude-opus-5-6"
+effort = "low"
+repeats = 1
+retry = { fallback_writer = 1, unparsed = 1 }
+
+[judge.relay]
+dispatcher = "judge-dispatcher-v2-low"
+judge_agent = "adele-judge-v2-low"
+model_alias = "opus"
+batch_size = 100

@@ -1,0 +1,26 @@
+# toolathlon-np: Toolathlon-Verified (108 tasks, hkust-nlp/Toolathlon, MIT) on the full rubric set: 17 judged v1 + PLp,
+# PLe, PLs, MSm, MSc, MMe, MMp, MMs, on the December API credit (Pablo, 2026-12-03: "Yes, texts only").
+# Input: the goal-visible text (docs/judge-input.md), built by experiments/benchmarks/toolathlon-data/build_goal.py:
+# the agent's system prompt and task verbatim, its tools, and a goal statement in our words. Outcomes (per-model
+# trajectories, 23 GB on Hugging Face) are not downloaded yet.
+name = "toolathlon-np"
+
+[tasks]
+benchmarks = ["toolathlon-verified"]
+instances_dir = "data/instances-goal"
+
+[rubrics]
+refs = ["v1/AS", "v1/AT", "v1/CEc", "v1/CEe", "v1/CL", "v1/KNa", "v1/KNc", "v1/KNf", "v1/KNn", "v1/KNs", "v1/MCr", "v1/MCt",
+        "v1/MCu", "v1/QLl", "v1/QLq", "v1/SNs", "v1/VO", "v2/PLp", "v2/PLe", "v2/PLs", "v2/MSm", "v2/MSc", "v2/MMe",
+        "v2/MMp", "v2/MMs"]
+
+[prompt]
+builder = "v1-layout-noreason"
+
+[judge]
+backend = "anthropic-batch"
+model = "claude-opus-5-5"
+effort = "low"
+harness = "subagent-v2-low"   # pools with the subagent labels (docs/judge-prompt.md)
+repeats = 1
+retry = { fallback_writer = 1, unparsed = 1, refusal = 0, error = 2 }

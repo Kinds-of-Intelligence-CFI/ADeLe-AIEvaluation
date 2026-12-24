@@ -1,0 +1,137 @@
+{
+  "run": "rivercross-plms-np",
+  "created_at": "2026-12-01T17:43:42+00:00",
+  "spec_file": "experiments/benchmarks/mass-annotation/specs/rivercross-plms-np.toml",
+  "git": {
+    "commit": "514b20618266681c9415ad29f42646b18916b57d",
+    "dirty_tracked_files": [
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np-long/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/goal-visible-np/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-cooperbench/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-eqbench4/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/social-np-gamearena/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np-long/manifest.json",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/cells.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/labels.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/runs/tau2-goal-np/manifest.json",
+      "M  experiments/benchmarks/mass-annotation/runs/w1v1-other/labels.csv",
+      "M  experiments/benchmarks/mass-annotation/runs/w1v1-other/ledger.csv",
+      "A  experiments/benchmarks/mass-annotation/specs/goal-visible-np-long.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/goal-visible-np.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/social-np-cooperbench.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/social-np-eqbench4.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/social-np-gamearena.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/tau2-goal-np-long.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/tau2-goal-np.toml",
+      "A  experiments/benchmarks/mass-annotation/specs/w1v1-swe-np.toml",
+      " M src/adele/mass/check.py",
+      " M src/adele/mass/cli.py",
+      " M tests/test_mass.py"
+    ]
+  },
+  "judge_agents": {
+    "judge-dispatcher-v2-low": {
+      "file": "~/Developer/ADELE/.claude/agents/judge-dispatcher-v2-low.md",
+      "sha256": "f6b61800f4aed337baa25592f611fdfaafe45bef43e2217c4a2f43df2f898d68"
+    },
+    "adele-judge-v2-low": {
+      "file": "~/Developer/ADELE/.claude/agents/adele-judge-v2-low.md",
+      "sha256": "bfe3d53cfeb11ae8df8a66b6278aa2affda014e71eedcd75f8f7b2a855f714d8"
+    }
+  },
+  "frozen": {
+    "spec": {
+      "sha256": "b3e7184af48a67674835be60828a0c7ea5daa4e135dabdf96137db7f8374adaf",
+      "content": "# rivercross-plms-np: rescore of bulk-w1-rivercross-plms with the production prompt v1-layout-noreason (Pablo, 2026-11-24: rescore every benchmark with the new prompt; 2026-12-01: go for other + rivercross-plms). Otherwise identical.\n# Bulk wave 1: the released PL and MS rubrics on rivercross-search, the one wave-1 set without them.\n# On Claude Code subagents (2026-10-27), as goal-visible.toml; see experiments/benchmarks/wave1-v1/PREREGISTRATION.md.\nname = \"rivercross-plms-np\"\n\n[tasks]\nbenchmarks = [\"rivercross-search\"]\n\n[rubrics]\nrefs = [\"v2/PLp\", \"v2/PLe\", \"v2/PLs\", \"v2/MSm\", \"v2/MSc\"]\n\n[prompt]\nbuilder = \"v1-layout-noreason\"\n\n[judge]\nbackend = \"subagent\"\nmodel = \"claude-opus-5-5\"\neffort = \"low\"\nrepeats = 1\nretry = { fallback_writer = 1, unparsed = 1 }\n\n[judge.relay]\ndispatcher = \"judge-dispatcher-v2-low\"\njudge_agent = \"adele-judge-v2-low\"\nmodel_alias = \"opus\"\nbatch_size = 100\n"
+    },
+    "tasks": {
+      "benchmarks": {
+        "rivercross-search": {
+          "file": "instances_rivercross-search.parquet",
+          "file_sha256": "0585aa9462a6642207c6060c1f3e3e3f0d9611f7b15d9e1a6bb859a6c47f4684",
+          "frame_sha256": "922a9ba67bb9e00d21fc83e8fe5c71514cfa964b71753660a7ea1bd254eb09c2",
+          "n_selected": 54
+        }
+      },
+      "subset": null
+    },
+    "rubrics": {
+      "v2/PLp": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/PLp.txt",
+        "sha256": "b1c3712bfe571baf1afc8c8a84e81be5dadefc3210e85d5ddaa4022f3bf59615",
+        "full_name": "Planning"
+      },
+      "v2/PLe": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/PLe.txt",
+        "sha256": "ab994dd7d70646f5d00e730ce3b03aa68da2d010059b999c84e0c638f5364e49",
+        "full_name": "Action control and execution"
+      },
+      "v2/PLs": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/PLs.txt",
+        "sha256": "26e29e6458e64cc5f036ed54ea23c905074c2bded190aa785d9b6fb9ec4e5af6",
+        "full_name": "Simulating"
+      },
+      "v2/MSm": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/MSm.txt",
+        "sha256": "9579f3ea29debec754a55c23ae7cd1d4b4aa496ee12c4c11088a46b3074d8f81",
+        "full_name": "Mind Modelling and Social Cognition"
+      },
+      "v2/MSc": {
+        "file": "src/adele/rubrics/data_v2/Paolo_Pablo/MSc.txt",
+        "sha256": "3410930631535d8f24f60928caf70362fecda555d96b146d97369eae76780bc0",
+        "full_name": "Communication and social interaction"
+      }
+    },
+    "prompt": {
+      "builder": "v1-layout-noreason",
+      "function": "adele.annotation.prompts.build_annotation_prompt_v1_layout_noreason",
+      "source_file": "src/adele/annotation/prompts.py",
+      "source_sha256": "4af95b8bf6e4078e4ce7a94f72b1d338df861a2070fbc045e3e986ab264d62b5"
+    },
+    "judge": {
+      "backend": "subagent",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "repeats": 1,
+      "retry": {
+        "fallback_writer": 1,
+        "unparsed": 1,
+        "refusal": 1,
+        "error": 1,
+        "protocol": 1
+      },
+      "max_tokens": 16000,
+      "folder": "opus-low",
+      "relay": {
+        "dispatcher": "judge-dispatcher-v2-low",
+        "judge_agent": "adele-judge-v2-low",
+        "model_alias": "opus",
+        "batch_size": 100
+      },
+      "batch": true
+    },
+    "cells": {
+      "n": 270,
+      "sha256": "1e89877eb80a6b9ec70eb47b7751d5bb3a13aeb38fe4ad844ff31aad0f8f1b88"
+    }
+  }
+}

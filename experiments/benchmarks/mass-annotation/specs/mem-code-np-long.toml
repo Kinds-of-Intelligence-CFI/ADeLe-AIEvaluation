@@ -1,0 +1,28 @@
+# mem-code-np-long: Marko's memory rubrics (MMe, MMp, MMs) on the same tasks, inputs and judge as w1v1-code-np-long (Pablo, 2026-12-01: "Yes, add memory", run on
+# subagents now; this overrides bulk-w1-memory.toml's wait for the team and gate 3). Only the name and rubrics differ from w1v1-code-np-long.
+name = "mem-code-np-long"
+
+[tasks]
+benchmarks = ["deepswe-v1.1", "frontierswe-v2", "programbench", "terminal-bench-4.0.0", "terminal-bench-science-0.1"]
+subset = "experiments/benchmarks/wave1-v1/subset_code_long.csv"
+instances_dir = "data/instances-goal"
+
+[rubrics]
+refs = ["v2/MMe", "v2/MMp", "v2/MMs"]
+
+[prompt]
+builder = "v1-layout-noreason"
+
+[judge]
+backend = "subagent"
+model = "claude-opus-5-5"
+effort = "low"
+repeats = 1
+retry = { fallback_writer = 1, unparsed = 1 }
+
+[judge.relay]
+dispatcher = "judge-dispatcher-v2-low-chunked"
+judge_agent = "adele-judge-v2-low-chunked"
+model_alias = "opus"
+batch_size = 100
+chunk_lines = 200

@@ -1,0 +1,30 @@
+# tb21-np: Terminal-Bench 2.1 (89 tasks; wave 2 in BENCHMARKS.md, in 9 of 19 recent non-big-3 lab reports) on the
+# full rubric set: 17 judged v1 + PLp, PLe, PLs, MSm, MSc, MMe, MMp, MMs (Pablo, 2026-12-03: "do also Terminal-Bench
+# 2.1"). Input: the goal-visible text (docs/judge-input.md), built by experiments/benchmarks/tb21-data/build_goal.py
+# with the Terminal-Bench 4.0.0 goal words. Outcomes: Harbor Hub leaderboard (panel/sources/terminal-bench-2.1).
+name = "tb21-np"
+
+[tasks]
+benchmarks = ["terminal-bench-2.1"]
+instances_dir = "data/instances-goal"
+
+[rubrics]
+refs = ["v1/AS", "v1/AT", "v1/CEc", "v1/CEe", "v1/CL", "v1/KNa", "v1/KNc", "v1/KNf", "v1/KNn", "v1/KNs", "v1/MCr", "v1/MCt",
+        "v1/MCu", "v1/QLl", "v1/QLq", "v1/SNs", "v1/VO", "v2/PLp", "v2/PLe", "v2/PLs", "v2/MSm", "v2/MSc", "v2/MMe",
+        "v2/MMp", "v2/MMs"]
+
+[prompt]
+builder = "v1-layout-noreason"
+
+[judge]
+backend = "subagent"
+model = "claude-opus-5-5"
+effort = "low"
+repeats = 1
+retry = { fallback_writer = 1, unparsed = 1 }
+
+[judge.relay]
+dispatcher = "judge-dispatcher-v2-low"
+judge_agent = "adele-judge-v2-low"
+model_alias = "opus"
+batch_size = 100
